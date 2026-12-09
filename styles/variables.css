@@ -2,7 +2,10 @@
     --primary: rgba(42,54,71,1);
     --secondary: rgba(41,171,226,1);
     --neutral: rgba(104,104,104,1);
-    --light-neutral: rgba(246, 247, 248, 1);
+    --neutral-light: rgba(168, 168, 168, 1);
+    --neutral-lighter:  rgba(209, 209, 209, 1);
+    --neutral-lightest: rgba(246, 247, 248, 1);
+
     --light-blue: rgba(18,70,88,1);
     --dark-highlight: rgba(9,25,49,1);
     

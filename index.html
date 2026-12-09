@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,8 +12,35 @@
     <link rel="stylesheet" href="styles/standard.css">
     <link rel="stylesheet" href="styles/fonts.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/login.css">
 </head>
+
 <body>
-    
+    <header class="wrapper">
+        <img src="./assets/icons/join-logo.svg" alt="Join Logo">
+        <p>Not a Join user? <a class="button-primary" href="signup.html">Sign up</a></p>
+    </header>
+    <main class="wrapper">
+        <form>
+            <div class="headline">
+                <h2>Log in</h2>
+                <hr>
+            </div>
+            <input class="input input-email" type="email" name="email" id="login-email" placeholder="E-Mail" required>
+            <input class="input input-password" type="password" name="password" id="login-password" placeholder="Password" required>
+            <div class="login-buttons">
+                <button class="button-primary" type="submit" id="login-button">Log in</button>
+                <button class="button-secondary">Guest Log in</button>
+            </div>
+        </form>
+    </main>
+    <footer class="wrapper">
+        <ul>
+            <li><a href="policy.html">Privacy Policy</a></li>
+            <li><a href="legalNotice.html">Legal notice</a></li>
+        </ul>
+    </footer>
+
 </body>
+
 </html>

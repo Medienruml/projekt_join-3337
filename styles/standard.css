@@ -1,0 +1,89 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--neutral-lightest);
+}
+
+.wrapper {
+    padding: 0 max(clamp(16px, calc(-18.667px + 9.63vw), 120px), calc(50% - 720px));
+    margin: 0 auto;
+}
+
+h2 {
+    font: 700 60px / 120% Inter;
+}
+
+.button-primary {
+    display: inline-block;
+    font: 400 16px/120% Inter;
+    color: white;
+    padding: 16px 24px;
+    background-color: var(--primary);
+    border-radius: 8px;
+    border: unset;
+    transition: all 250ms ease-in-out;
+}
+
+.button-primary:hover {
+    background-color: var(--light-blue);
+    box-shadow: 0 4px 4px 0 rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+.button-primary:active {
+    background-color: var(--dark-highlight);
+    box-shadow: 0 4px 4px 0 rgba(0,0,0,0.25);
+}
+
+.button-secondary {
+    font: 400 16px/120% Inter;
+    color: var(--primary);
+    padding: 16px 24px;
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid var(--primary);
+    transition: all 250ms ease-in-out;
+}
+
+.button-secondary:hover {
+    border: 2px solid var(--light-blue);
+    box-shadow: 0 4px 4px 0 rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+.button-secondary:active {
+    border: 1px solid var(--dark-highlight);
+    box-shadow: 0 4px 4px 0 rgba(0,0,0,0.25);
+}
+
+.input {
+    padding: 12px 24px;
+    background-color: white;
+    border: 1px solid var(--neutral-lighter);
+    color: black;
+
+    background-repeat: no-repeat;
+    background-size: 24px 24px;
+    background-position: center right 24px;
+}
+
+.input::placeholder {
+    color: var(--neutral-lighter);
+}
+
+.input:focus {
+    border-color: var(--light-blue);
+}
+
+.input-email {
+    background-image: url(../assets/icons/mail.svg);
+}
+
+.input-password {
+    background-image: url(../assets/icons/lock.svg);
+}
