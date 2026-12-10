@@ -1,0 +1,30 @@
+form{
+    position: relative;
+}
+
+.back-link {
+    position: absolute;
+    top: 64px;
+    left:48px;
+}   
+
+.checkbox-div{
+    display: flex;
+    gap: 8px;
+}
+
+.checkbox{
+    width: 20px;
+}
+
+.label-checkbox {
+    width: 100%;
+    font: 400 16px/120% Inter;
+    color: var(--neutral-light);
+}
+
+.label-checkbox a {
+    color: var(--light-blue);
+    text-decoration: none;
+}
+

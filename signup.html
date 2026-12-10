@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles/fonts.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="styles/login.css">
+    <link rel="stylesheet" href="styles/signup.css">
 </head>
 
 <body>
@@ -20,17 +21,19 @@
     </header>
     <main class="wrapper">
         <form>
+        <a href="index.html" class="back-link">
+                <img src="./assets/icons/arrow.svg" alt="Back"></a>
             <div class="headline">
-                <h2>Sign in</h2>
+                <h2>Sign Up</h2>
                 <hr>
             </div>
             <input class="input input-name" type="text" name="name" id="login-name" placeholder="Name" required>
             <input class="input input-email" type="email" name="email" id="login-email" placeholder="E-Mail" required>
             <input class="input input-password" type="password" name="password" id="login-password" placeholder="Password" required>
-            <input class="input input-password-confirm" type="password" name="password-confirm" id="login-password-confirm" placeholder="Confirm Password" required>
+            <input class="input input-password" type="password" name="password-confirm" id="login-password-confirm" placeholder="Confirm Password" required>
             <div class="checkbox-div">
                 <input class="checkbox" type="checkbox" name="terms" id="login-terms" required>
-                <label class="label-checkbox" for="login-terms">I accept the Privacy Policy</label>
+                <label class="label-checkbox" for="login-terms">I accept the <a href="policy.html">Privacy Policy</a></label>
             </div>
             <button class="button-primary" type="submit" id="login-button">Sign up</button>
         </form>

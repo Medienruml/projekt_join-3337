@@ -71,7 +71,7 @@ h2 {
 .input {
     padding: 12px 24px;
     background-color: white;
-    border: 1px solid var(--neutral-lighter);
+    border: 1px solid var(--neutral-light);
     color: black;
 
     background-repeat: no-repeat;
@@ -80,7 +80,7 @@ h2 {
 }
 
 .input::placeholder {
-    color: var(--neutral-lighter);
+    color: var(--neutral-light);
 }
 
 .input:focus {
@@ -91,7 +91,7 @@ h2 {
     background-image: url(../assets/icons/mail.svg);
 }
 
-.input-password, .input-password-confirm {
+.input-password{
     background-image: url(../assets/icons/lock.svg);
 }
 
@@ -99,13 +99,3 @@ h2 {
     background-image: url(../assets/icons/person.svg);
 }
 
-.checkbox-div{
-    display: flex;
-    width: 100%;
-}
-
-.label-checkbox {
-    width: 100%;
-    font: 400 16px/120% Inter;
-    color: var(--neutral-lighter);
-}
