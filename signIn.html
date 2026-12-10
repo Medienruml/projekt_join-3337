@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join</title>
+    <link rel="shortcut icon" href="./assets/icons/fav-icon.svg" type="image/svg">
+    <script src="script.js" defer></script>
+    <script src="scripts/templates.js" defer></script>
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/standard.css">
+    <link rel="stylesheet" href="styles/fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/login.css">
+</head>
+
+<body>
+    <header class="wrapper">
+        <img src="./assets/icons/join-logo.svg" alt="Join Logo">
+    </header>
+    <main class="wrapper">
+        <form>
+            <div class="headline">
+                <h2>Sign in</h2>
+                <hr>
+            </div>
+            <input class="input input-name" type="text" name="name" id="login-name" placeholder="Name" required>
+            <input class="input input-email" type="email" name="email" id="login-email" placeholder="E-Mail" required>
+            <input class="input input-password" type="password" name="password" id="login-password" placeholder="Password" required>
+            <input class="input input-password-confirm" type="password" name="password-confirm" id="login-password-confirm" placeholder="Confirm Password" required>
+            <div class="checkbox-div">
+                <input class="checkbox" type="checkbox" name="terms" id="login-terms" required>
+                <label class="label-checkbox" for="login-terms">I accept the Privacy Policy</label>
+            </div>
+            <button class="button-primary" type="submit" id="login-button">Sign up</button>
+        </form>
+    </main>
+    <footer class="wrapper">
+        <ul>
+            <li><a href="policy.html">Privacy Policy</a></li>
+            <li><a href="legalNotice.html">Legal notice</a></li>
+        </ul>
+    </footer>
+</body>
+</html>
