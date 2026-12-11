@@ -1,0 +1,78 @@
+main {
+    padding: 116px 96px;
+    color: black;
+    overflow-y: auto;
+}
+
+h2 {
+    font: 700 61px/120% Inter;
+}
+
+h3 {
+    font: 700 27px/120% Inter;
+    margin:32px 0 10px 0;
+}
+
+h4 {
+    margin: 0;
+}
+
+h4::has(a) {
+    width: 100%;
+}
+
+
+p {
+    font: 400 16px/120% Inter;
+    max-width: 800px;
+    margin: 16px 0;
+}
+
+h4+p {
+    margin-top: 0;
+}
+
+main ul {
+    padding-left: 16px;
+}
+
+main ul li {
+    list-style-type: disc;
+    list-style-position: inside;
+    padding: 4px 0;
+}
+
+main span, main a {
+    color: var(--light-blue);
+}
+
+
+ol {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+}
+
+ol li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 16px;
+    counter-increment: step;
+}
+
+ol li::before {
+    content: counter(step) ".";
+    font-size: 27px;
+    font-weight: 700;
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+ol li h4 {
+    grid-column: 2;
+    margin-top: 0;
+}
+
+ol li p {
+    grid-column: 2;
+}

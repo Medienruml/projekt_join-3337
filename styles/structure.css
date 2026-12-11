@@ -3,7 +3,7 @@ body {
 }
 
 header {
-    position: absolute;
+    position: fixed;
     left: var(--aside-width);
     width: calc(100% - var(--aside-width));
     padding: 16px 40px 16px 96px;
@@ -48,7 +48,7 @@ aside {
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    position: absolute;
+    position: fixed;
     left: 0;
     width: var(--aside-width);
     height: 100vh;
@@ -128,4 +128,13 @@ aside ul.links a {
     display: inline-block;
     padding: 8px;
     color: var(--neutral-lighter);
+}
+
+main {
+    position:absolute;
+    right: 0;
+    bottom: 0;
+
+    width: calc(100% - 230px);
+    height: calc(100dvh - 90px);
 }
