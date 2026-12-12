@@ -1,11 +1,10 @@
-main {
-    padding: 116px 96px;
-    color: black;
-    overflow-y: auto;
-}
-
 h2 {
     font: 700 61px/120% Inter;
+}
+.headline-and-arrow{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 h3 {
@@ -24,7 +23,6 @@ h4::has(a) {
 
 p {
     font: 400 16px/120% Inter;
-    max-width: 800px;
     margin: 16px 0;
 }
 

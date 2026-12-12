@@ -6,6 +6,7 @@ header {
     position: fixed;
     left: var(--aside-width);
     width: calc(100% - var(--aside-width));
+    height: var(--header-height);
     padding: 16px 40px 16px 96px;
 
     display: flex;
@@ -134,7 +135,10 @@ main {
     position:absolute;
     right: 0;
     bottom: 0;
+    width: calc(100% - var(--aside-width));
+    height: calc(100dvh - var(--header-height));
+    padding:  116px calc(100% - var(--aside-width) - 96px - var(--max-content-width)) 116px 96px;
+    color: black;
+    overflow-y: auto;
 
-    width: calc(100% - 230px);
-    height: calc(100dvh - 90px);
 }

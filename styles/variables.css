@@ -28,4 +28,6 @@
     --contact-8: rgba(255, 70, 70, 1);
 
     --aside-width: 240px;
+    --header-height: 90px;
+    --max-content-width: 1000px;
 }
