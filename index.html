@@ -27,7 +27,12 @@
                 <hr>
             </div>
             <input class="input input-email" type="email" name="email" id="login-email" placeholder="E-Mail" required>
-            <input class="input input-password" type="password" name="password" id="login-password" placeholder="Password" required>
+            <div>
+                <input class="input input-password" type="password" name="password" id="login-password"
+                    placeholder="Password" required>
+                <p id="errorMessage">Check your email and password. Please try again.</p>
+            </div>
+
             <div class="login-buttons">
                 <button class="button-primary" type="submit" id="login-button">Log in</button>
                 <button class="button-secondary">Guest Log in</button>
