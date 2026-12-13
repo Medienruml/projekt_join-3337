@@ -24,14 +24,14 @@
     gap: 80px;
 }
 
-.summary-tiles{
+.summary-tiles {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     width:560px;
     gap: 24px;
 }
 
-.summary-tile{
+.summary-tile {
     height: 168px;
     padding: 40px 16px;
     background-color: white;
@@ -39,6 +39,13 @@
     box-shadow: 0px 0px 4px 0 rgba(0, 0, 0, 0.4);
     color: black;
     transition: all 125ms ease-in-out;
+
+    grid-column: span 3;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
 }
 
 .summary-tile:hover {
@@ -55,12 +62,89 @@
     transform: scale(1.0);
 }
 
-#toDo, #done {
-    grid-column: span 3;
+.summary-tiles .summary-tile .counter {
+    font: 600 64px/120% Inter;
+}
+
+.summary-tile .icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 99px;
+    background-position: center center;
+    background-size: 32px 32px;
+    background-repeat: no-repeat;
+}
+
+#toDo .icon, .summary-tile#toDo:active .icon {
+    background-color: var(--primary);
+    background-image: url(../assets/icons/edit_white.svg);
+}
+
+#toDo:hover .icon {
+    background-color: white;
+    background-image: url(../assets/icons/edit.svg);
+}
+
+#done .icon, .summary-tile#done:active .icon {
+    background-color: var(--primary);
+    background-image: url(../assets/icons/check_white.svg);
+}
+
+#done:hover .icon {
+    background-color: white;
+    background-image: url(../assets/icons/check.svg);
+}
+
+.summary-tile .counter-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.summary-tile .counter-content p {
+    text-align: center;
 }
 
 #urgent{
     grid-column: span 6;
+    justify-content: space-evenly;
+}
+
+#urgent div:first-child {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+#urgent .icon {
+    width: 56px;
+    height: 56px;
+    background-color: var(--urgent);
+    background-image: url(../assets/icons/urgent_white.svg);
+}
+
+.vertical-line-tile {
+    width: 2px;
+    height: 100px;
+    background-color: var(--neutral-lighter);
+    border-radius: 99px;
+}
+
+#urgent .deadline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#urgent .date {
+    font: 700 20px/120% Inter;
+}
+
+#urgent p:last-child {
+    font: 400 16px/120% Inter;
 }
 
 #tasksInBoard, #tasksInProgress, #feedback {

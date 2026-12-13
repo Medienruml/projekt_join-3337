@@ -47,7 +47,8 @@
                 <li>
                     <a href="contacts.html">
                         <img class="nav-icon_normal" src="assets/icons/contacts.svg" alt="icon for contact">
-                        <img class="nav-icon_white" src="assets/icons/contacts_white.svg" alt="icon for contact">Contacts
+                        <img class="nav-icon_white" src="assets/icons/contacts_white.svg"
+                            alt="icon for contact">Contacts
                     </a>
                 </li>
             </ul>
@@ -67,18 +68,59 @@
         </div>
         <div class="summary-content">
             <!-- Summary content goes here -->
-                <div class="summary-tiles">
-                    <a href="board.html"  class="summary-tile" id="toDo">To Do</a>
-                    <a href="board.html"  class="summary-tile" id="done">Done</a>
-                    <a href="board.html"  class="summary-tile" id="urgent">Urgent</a>
-                    <a href="board.html"  class="summary-tile" id="tasksInBoard">Tasks in Board</a>
-                    <a href="board.html"  class="summary-tile" id="tasksInProgress">Tasks in Progress</a>
-                    <a href="board.html"  class="summary-tile" id="feedback">Awaiting Feedback</a>
-                </div>
-                <div class="summary-greeting">
-                    <p id="greeting">Good morning,</p>
-                    <p id="user-name">Sofia Müller</p>
-                </div>
+            <div class="summary-tiles">
+                <a href="board.html" class="summary-tile" id="toDo">
+                    <div class="icon"></div>
+                    <div class="counter-content">
+                        <p class="counter" id="toDoCounter">1</p>
+                        <p>To-do</p>
+                    </div>
+                </a>
+
+                <a href="board.html" class="summary-tile" id="done">
+                    <div class="icon"></div>
+                    <div class="counter-content">
+                        <p class="counter" id="doneCounter">1</p>
+                        <p>Done</p>
+                    </div>
+                </a>
+                <a href="board.html" class="summary-tile" id="urgent">
+                    <div>
+                        <div class="icon"></div>
+                        <div class="counter-content">
+                            <p class="counter" id="urgentCounter">1</p>
+                            <p>Urgent</p>
+                        </div>
+                    </div>
+                    <div class="vertical-line-tile"></div>
+                    <div class="deadline">
+                        <p class="date" id="deadlineDate">October 16, 2022</p>
+                        <p>Upcoming Deadline</p>
+                    </div>
+                </a>
+                <a href="board.html" class="summary-tile" id="tasksInBoard">
+                    <div class="counter-content">
+                        <p class="counter" id="tasksInBoardCounter">5</p>
+                        <p>Tasks in <br /> Board</p>
+                    </div>
+                </a>
+                <a href="board.html" class="summary-tile" id="tasksInProgress">
+                    <div class="counter-content">
+                        <p class="counter" id="tasksInProgressCounter">2</p>
+                        <p>Tasks in<br />Progress</p>
+                    </div>
+                </a>
+                <a href="board.html" class="summary-tile" id="feedback">
+                    <div class="counter-content">
+                        <p class="counter" id="awaitingFeedbackCounter">5</p>
+                        <p>Awaiting Feedback</p>
+                    </div>
+                </a>
+            </div>
+            <div class="summary-greeting">
+                <p id="greeting">Good morning,</p>
+                <p id="user-name">Sofia Müller</p>
+            </div>
         </div>
     </main>
 
