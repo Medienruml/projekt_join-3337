@@ -4,12 +4,23 @@ form{
 
 .back-link {
     position: absolute;
+    width: 32px;
+    height: 32px;
     top: 64px;
     left:48px;
+    border-radius: 99px;
+    transition: all 250ms ease-in-out;
 }   
 
+.back-link:hover {
+    background-color: var(--neutral-lightest);
+    transform: scale(1.1);
+}
+
 .checkbox-div{
+    width: unset;
     display: flex;
+    flex-direction: row;
     gap: 8px;
 }
 
@@ -18,7 +29,6 @@ form{
 }
 
 .label-checkbox {
-    width: 100%;
     font: 400 16px/120% Inter;
     color: var(--neutral-light);
 }

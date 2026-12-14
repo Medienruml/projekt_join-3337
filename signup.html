@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,33 +17,43 @@
 </head>
 
 <body>
-    <header class="wrapper">
-        <img src="./assets/icons/join-logo.svg" alt="Join Logo">
-    </header>
-    <main class="wrapper">
-        <form>
-        <a href="index.html" class="back-link">
-                <img src="./assets/icons/arrow.svg" alt="Back"></a>
-            <div class="headline">
-                <h2>Sign Up</h2>
-                <hr>
-            </div>
-            <input class="input input-name" type="text" name="name" id="login-name" placeholder="Name" required>
-            <input class="input input-email" type="email" name="email" id="login-email" placeholder="E-Mail" required>
-            <input class="input input-password" type="password" name="password" id="login-password" placeholder="Password" required>
-            <input class="input input-password" type="password" name="password-confirm" id="login-password-confirm" placeholder="Confirm Password" required>
-            <div class="checkbox-div">
-                <input class="checkbox" type="checkbox" name="terms" id="login-terms" required>
-                <label class="label-checkbox" for="login-terms">I accept the <a href="policy.html">Privacy Policy</a></label>
-            </div>
-            <button class="button-primary" type="submit" id="login-button">Sign up</button>
-        </form>
-    </main>
-    <footer class="wrapper">
-        <ul>
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="legal-notice.html">Legal notice</a></li>
-        </ul>
-    </footer>
+    <div class="wrapper">
+        <header>
+            <img src="./assets/icons/join-logo.svg" alt="Join Logo">
+        </header>
+        <main>
+            <form>
+                <a href="index.html" class="back-link">
+                    <img src="./assets/icons/arrow.svg" alt="Back"></a>
+                <div class="headline">
+                    <h2>Sign Up</h2>
+                    <hr>
+                </div>
+                <input class="input input-name" type="text" name="name" id="login-name" placeholder="Name" required>
+                <input class="input input-email" type="email" name="email" id="login-email" placeholder="E-Mail"
+                    required>
+                <input class="input input-password" type="password" name="password" id="login-password"
+                    placeholder="Password" required>
+                <div>
+                    <input class="input input-password" type="password" name="password-confirm"
+                        id="login-password-confirm" placeholder="Confirm Password" required>
+                    <p class="" id="errorMessage">Your passwords don't match. Please try again.</p>
+                </div>
+                <div class="checkbox-div">
+                    <input class="checkbox" type="checkbox" name="terms" id="login-terms" required>
+                    <label class="label-checkbox" for="login-terms">I accept the <a href="policy.html">Privacy
+                            Policy</a></label>
+                </div>
+                <button class="button-primary" type="submit" id="login-button">Sign up</button>
+            </form>
+        </main>
+        <footer>
+            <ul>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="legal-notice.html">Legal notice</a></li>
+            </ul>
+        </footer>
+    </div>
 </body>
+
 </html>
