@@ -80,6 +80,19 @@ form {
     color: var(--urgent);
 }
 
+select:focus,
+select:focus-visible {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+option{
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
 .form-footer {
     display: flex;
     flex-direction: row;
