@@ -7,6 +7,21 @@ h2 {
     align-items: center;
 }
 
+.back-to-summary{
+    border-radius: 99px;
+    width: 32px;
+    height: 32px;
+    top: 64px;
+    left:48px;
+    transition: all 250ms ease-in-out;
+}
+
+.back-to-summary:hover{
+    cursor: pointer;
+    background-color: var(--neutral-lighter);
+    transform: scale(1.1);
+}
+
 h3 {
     font: 700 27px/120% Inter;
     margin:32px 0 10px 0;
