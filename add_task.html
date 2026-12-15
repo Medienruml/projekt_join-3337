@@ -25,7 +25,7 @@
         <div>
             <img src="assets/icons/join-logo_white.svg" alt="Join Logo">
             <ul class="nav">
-                <li >
+                <li>
                     <a href="summary.html">
                         <img class="nav-icon_normal" src="assets/icons/summary.svg" alt="icon for summary">
                         <img class="nav-icon_white" src="assets/icons/summary_white.svg" alt="icon for summary">Summary
@@ -47,7 +47,8 @@
                 <li>
                     <a href="contacts.html">
                         <img class="nav-icon_normal" src="assets/icons/contacts.svg" alt="icon for contact">
-                        <img class="nav-icon_white" src="assets/icons/contacts_white.svg" alt="icon for contact">Contacts
+                        <img class="nav-icon_white" src="assets/icons/contacts_white.svg"
+                            alt="icon for contact">Contacts
                     </a>
                 </li>
             </ul>
@@ -63,53 +64,76 @@
         <div class="headline">
             <h2>Add Task</h2>
         </div>
-        <div class="form-container-left">
-            <form>
-                <label for="title-for-task">Title</label>
-                <input type="text" id="title-for-task" name="title" placeholder="Enter a Title" required>
+        <form name="add-task">
+            <div class="form-container">
+                <div>
+                    <label for="title-for-task">Title<span class="requiered">*</span></label>
+                    <input type="text" class="input" id="title-for-task" name="title" placeholder="Enter a Title"
+                        required>
+                        <p class="errorMessage">This field is required</p>
+                </div>
+                <div>
+                    <label for="description-for-task">Description</label>
+                    <textarea class="input" id="description-for-task" name="description"
+                        placeholder="Enter a description" rows="4"></textarea>
+                </div>
+                <div>
+                    <label for="due-date-for-task">Due Date<span class="requiered">*</span></label>
+                    <input class="input" type="date" id="due-date-for-task" name="due-date" placeholder="dd/mm/yyyy"
+                        required>
+                         <p class="errorMessage ">This field is required</p>
+                </div>
+            </div>
 
-                <label for="description-for-task">Description</label>
-                <textarea id="description-for-task" name="description" placeholder="Enter a description"></textarea>
-
-                <label for="due-date-for-task">Due Date</label>
-                <input type="date" id="due-date-for-task" name="due-date" required>
-            </form>
-        </div>
-                <div class="vertical-line"></div> <!--Vertikale trennlinie-->
-
-        <div class="form-container-right">
-            <form>
-                <div id="priority-for-task" name="priority">
+            <div class="form-container">
+                <div>
                     <p>Priority</p>
-                    <button value="urgent">Urgent</button>
-                    <button value="medium">Medium</button>
-                    <button value="low">Low</button>
+                    <div id="priorityButtons">
+                        <button class="priority-button " id="urgentButton" value="urgent">Urgent</button>
+                        <button class="priority-button active" id="mediumButton" value="medium">Medium</button>
+                        <button class="priority-button " id="lowButton" value="low">Low</button>
+                    </div>
                 </div>
 
-                <label for="assigned-to-for-task">Assigned To</label>
-                    <select id="assigned-to-for-task" name="assigned-to">
+                <div>
+                    <label for="assigned-to-for-task">Assigned To</label>
+                    <select class="input" id="assigned-to-for-task" name="assigned-to">
                         <option value="">Select contacts to assign</option>
                         <option value="user1">User 1</option>
                         <option value="user2">User 2</option>
                         <option value="user3">User 3</option>
                     </select>
+                </div>
 
-                <label for="category">Category</label>
-                    <select id="category" name="category" required>
+                <div>
+                    <label for="category">Category<span class="requiered">*</span></label>
+                    <select class="input" id="category" name="category" required>
                         <option value="">Select task category</option>
                         <option value="user1">Cat. 1</option>
                         <option value="user2">Cat. 2</option>
                         <option value="user3">Cat. 3</option>
                     </select>
+                    <p class="errorMessage ">This field is required</p>
+                </div>
 
+                <div>
                 <label for="subtasks">Subtasks</label>
-                <input type="text" id="subtasks" placeholder="Add new subtask">
-            </form>
-        </div>
-        <div class="clear-and-create-buttons">
-            <button id="clearButton">Clear</button>
-            <button id="createTaskButton">Create Task</button> <!--Dieser Button wird dynamisch eingeblendet-->
-        </div>
+                <input class="input" type="text" id="subtasks" placeholder="Add new subtask">
+                </div>
+            </div>
+            <div class="form-footer">
+                <p><span class="requiered">*</span>This field is requiered</p>
+                <div class="clear-and-create-buttons">
+                    <button class="button-secondary" type="reset" id="clearTaskButton">Clear <img
+                            src="assets/icons/cancel.svg" alt="a cross"></button>
+                    <button class="button-primary" type="submit" id="createTaskButton">Create Task <img
+                            src="assets/icons/check_white.svg" alt="a check"></button>
+                    <!--Dieser Button wird dynamisch eingeblendet-->
+                </div>
+            </div>
+
+        </form>
+
     </main>
 
 </body>

@@ -63,15 +63,6 @@ main form > div {
     gap: 8px;
 }
 
-main #errorMessage {
-    color: var(--urgent);
-    visibility: hidden;
-}
-
-main #errorMessage.error {
-    visibility: visible;
-}
-
 main div.headline {
     display: flex;
     flex-direction: column;
@@ -92,8 +83,6 @@ main form input {
     padding: 16px 24px;
     border: 1px solid var(--neutral);
     border-radius: 8px;
-    font: 400 20px/120% Inter;
-    color: var(--neutral);
 }
 
 main form input:focus {

@@ -1,0 +1,96 @@
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-rule: 1px solid var(--neutral-light);
+    gap: 96px;
+
+    width: 976px;
+}
+
+.form-container {
+    width: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.form-container > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+#priorityButtons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+#priorityButtons .active {
+    box-shadow: unset;
+    color: white;
+
+}
+
+#urgentButton::after {
+    content: url(../assets/icons/urgent.svg);
+    margin-left: 8px;
+}
+
+#urgentButton.active {
+    background-color: var(--urgent);
+}
+
+#urgentButton.active::after {
+    content: url(../assets/icons/urgent_white.svg);
+    margin-left: 8px;
+}
+
+#mediumButton::after {
+    content: url(../assets/icons/medium.svg);
+    margin-left: 8px;
+}
+
+#mediumButton.active {
+    background-color: var(--medium);
+}
+
+#mediumButton.active::after {
+    content: url(../assets/icons/medium_white.svg);
+}
+
+#lowButton::after {
+    content: url(../assets/icons//low.svg);
+    margin-left: 8px;
+}
+
+#lowButton.active {
+    background-color: var(--low);
+}
+
+#lowButton.active::after {
+    content: url(../assets/icons//low_white.svg);
+    margin-left: 8px;
+}
+
+.requiered {
+    color: var(--urgent);
+}
+
+.form-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: span 2;
+}
+
+.form-footer .clear-and-create-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+}
