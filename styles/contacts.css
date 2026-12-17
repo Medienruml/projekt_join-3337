@@ -1,16 +1,16 @@
 .contacts-sidebar{
-display:flex;
-flex-direction: column;
-width: 320px;
-border: 1px solid black;
+    display:flex;
+    flex-direction: column;
+    width: 320px;
+    border: 1px solid black;
 }
 .contacts-sidebar li {
     height: 80px;
 }
 
 li{
-display: flex;
-flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 li .initials{
