@@ -80,20 +80,6 @@ form {
     color: var(--urgent);
 }
 
-select{
-    &, &::picker(select){
-        appearance: base-select;
-        border: none;
-        border-radius: 8px;
-    } 
-}
-
-option{
-    &::checkmark(option){
-        display: none;
-    }
-}
-
 
 .form-footer {
     display: flex;
@@ -108,4 +94,147 @@ option{
     flex-direction: row;
     align-items: center;
     gap: 16px;
+}
+
+
+
+
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.custom-dropdown > input {
+    position: relative;
+    color: black;
+    z-index: 20;
+}
+
+#assignedTo .custom-dropdown > input {
+    z-index: 60;
+}
+
+.custom-dropdown > input ~ img {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+    z-index: 65;
+    transition: all 250ms ease-in-out;
+}
+
+.custom-dropdown > input.open ~ img {
+    transform: translateY(-50%) rotate(0);
+}
+
+.dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 1;
+    position: absolute;
+    padding: 0 8px;
+    top: calc(100% - 50px);
+    left: 0;
+    width: 100%;
+    max-height: 50px;
+    overflow: auto;
+    background-color: white;
+    border-radius: 8px;
+    z-index: 10;
+
+    transition: all 250ms ease-in-out;
+}
+
+#assignedTo .dropdown-content {
+    z-index: 50;
+}
+
+.custom-dropdown > input.open ~ .dropdown-content {
+    opacity: 1;
+    padding: 58px 8px 8px 8px;
+    box-shadow: 0 0 4px 3px rgba(0,0,0,0.14);
+    max-height: 345px;
+}
+
+.contact-option {
+    display: flex;
+    justify-content: space-between;
+
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.contact-option:has(input:checked) {
+    background-color: var(--primary);
+    color: white;
+}
+
+.contact-option:has(input:checked):hover {
+    background-color: var(--light-blue);
+}
+
+.contact-option div {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contact-option:hover {
+    background-color: var(--neutral-lightest);
+}
+
+.contact-option .initials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--contact-1);
+    color: White;
+    font: 400 16px/120% Inter;
+    width: 38px;
+    height: 38px;
+    border: 2px solid white;
+    border-radius: 99px;
+}
+
+.contact-option .name {
+    font: 400 20px/120% Inter;
+}
+
+.contact-option input {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background-image: url(../assets/icons/checkbox.svg);
+}
+
+.contact-option input:checked {
+    background-image: url(../assets/icons/checkbox-check_white.svg);
+}
+
+
+#category .custom-dropdown > input ~ img {
+    z-index: 25;
+}
+
+
+#category .dropdown-content label {
+    padding: 8px 16px;
+    font: 400 20px/120% Inter;
+}
+
+#category .dropdown-content label:hover {
+    background-color: var(--neutral-lightest);
 }
