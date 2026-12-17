@@ -1,0 +1,26 @@
+.contacts-sidebar{
+display:flex;
+flex-direction: column;
+width: 320px;
+border: 1px solid black;
+}
+.contacts-sidebar li {
+    height: 80px;
+}
+
+li{
+display: flex;
+flex-direction: column;
+}
+
+li .initials{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    background-color: var(--contact-1) ;
+    border-radius: 999px;
+    font: 200 16px / 120% Inter;
+    color: white;
+}
