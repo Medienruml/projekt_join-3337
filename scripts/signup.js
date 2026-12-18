@@ -26,7 +26,7 @@ function validateSignUpForm() {
     checkField('login-name', getTrimmedValue('login-name') !== '', 'This field is required'),
     checkField('login-email', isEmailValid(getTrimmedValue('login-email')), 'Please enter a valid email address'),
     checkField('login-password', document.getElementById('login-password').value !== '', 'This field is required'),
-    checkField('login-password-confirm', doPasswordsMatch(), 'Ups! your password don’t match'),
+    checkField('login-password-confirm', doPasswordsMatch(), 'Oops! Your passwords do not match'),
     checkField('login-terms', document.getElementById('login-terms').checked, 'Please accept the Privacy Policy')
   ];
   return results.every(Boolean);

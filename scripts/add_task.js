@@ -97,7 +97,7 @@ function isDueDateValid() {
 function validateTaskForm() {
   const results = [
     checkField('title-for-task', getTrimmedValue('title-for-task') !== '', 'This field is required'),
-    checkField('due-date-for-task', isDueDateValid(), 'This field is required'),
+    checkField('due-date-for-task', isDueDateValid(), 'Please choose a date (today or later)'),
     checkField('category', document.getElementById('category').value !== '', 'This field is required')
   ];
   return results.every(Boolean);
