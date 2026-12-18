@@ -22,6 +22,30 @@ form {
     gap: 8px;
 }
 
+.priority-button {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 16px 8px;
+    border: unset;
+    box-shadow: 0 0 4px 0 rgba(0,0,0,0.4);
+    font: 400 20px/120% Inter;
+    transition: all 250ms ease-in-out;
+
+    background-position: center right 16px;
+    background-repeat: no-repeat;
+}
+
+.priority-button:hover {
+    box-shadow: 0 4px 4px 0 rgba(0,0,0,0.25);
+}
+
+.priority-button input {
+    display: none;
+}
+
 #priorityButtons {
     width: 100%;
     display: grid;
@@ -29,52 +53,48 @@ form {
     gap: 16px;
 }
 
-#priorityButtons .active {
+#priorityButtons label:has(input:checked) {
     box-shadow: unset;
     color: white;
 
 }
 
-#urgentButton::after {
+.priority-button:first-child::after {
     content: url(../assets/icons/urgent.svg);
-    margin-left: 8px;
 }
 
-#urgentButton.active {
+.priority-button:nth-child(2)::after {
+    content: url(../assets/icons/medium.svg);
+}
+
+.priority-button:last-child::after {
+    content: url(../assets/icons/low.svg);
+}
+
+.priority-button:first-child:has(input:checked) {
     background-color: var(--urgent);
 }
 
-#urgentButton.active::after {
-    content: url(../assets/icons/urgent_white.svg);
-    margin-left: 8px;
-}
-
-#mediumButton::after {
-    content: url(../assets/icons/medium.svg);
-    margin-left: 8px;
-}
-
-#mediumButton.active {
+.priority-button:nth-child(2):has(input:checked) {
     background-color: var(--medium);
 }
 
-#mediumButton.active::after {
-    content: url(../assets/icons/medium_white.svg);
-}
-
-#lowButton::after {
-    content: url(../assets/icons//low.svg);
-    margin-left: 8px;
-}
-
-#lowButton.active {
+.priority-button:last-child:has(input:checked) {
     background-color: var(--low);
 }
 
-#lowButton.active::after {
-    content: url(../assets/icons//low_white.svg);
-    margin-left: 8px;
+.priority-button:first-child:has(input:checked)::after {
+    content: url(../assets/icons/urgent_white.svg);
 }
+
+.priority-button:nth-child(2):has(input:checked)::after {
+    content: url(../assets/icons/medium_white.svg);
+}
+
+.priority-button:last-child:has(input:checked)::after {
+    content: url(../assets/icons/low_white.svg);
+}
+
 
 .requiered {
     color: var(--urgent);
@@ -95,8 +115,6 @@ form {
     align-items: center;
     gap: 16px;
 }
-
-
 
 
 .custom-dropdown {

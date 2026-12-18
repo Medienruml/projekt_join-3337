@@ -1,3 +1,6 @@
+let selectedContacts = [];
+
+
 function toggleDropdownAssignedTo() {
     const dropdown = document.getElementById("dropdownAssignedTo");
     if (dropdown.classList.contains("open")) {
