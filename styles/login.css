@@ -20,6 +20,8 @@ header img {
 }
 
 header p {
+    display: flex;
+    align-items: center;
     font: 400 20px/120% Inter;
     color: black;
 }

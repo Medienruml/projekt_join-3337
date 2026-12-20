@@ -126,3 +126,14 @@ function checkField(inputId, isOk, message) {
   else showFieldError(inputId, message);
   return isOk;
 }
+
+/**
+ * Gets the initials of a name.
+ * @param {string} name - The name to get initials for.
+ * @returns {string} The initials of the name.
+ */
+function getInitials(name) {
+    const nameParts = name.split(" ");
+    const initials = nameParts.map(part => part.charAt(0).toUpperCase()).join("");
+    return initials;
+}

@@ -96,30 +96,10 @@ form {
 }
 
 
-.requiered {
-    color: var(--urgent);
-}
-
-
-.form-footer {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    grid-column: span 2;
-}
-
-.form-footer .clear-and-create-buttons {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-}
-
+/* Dropdown menüs */
 
 .custom-dropdown {
     position: relative;
-    width: 100%;
 }
 
 .custom-dropdown > input {
@@ -242,6 +222,25 @@ form {
     background-image: url(../assets/icons/checkbox-check_white.svg);
 }
 
+#assignedToList {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+}
+
+#assignedToList li {
+    display: flex;
+    justify-content: center;
+    align-items: center ;
+    width: 38px;
+    height: 38px;
+    background-color: var(--contact-1);
+    color: White;
+    border: 2px solid white;
+    border-radius: 99px;
+}
+
 
 #category .custom-dropdown > input ~ img {
     z-index: 25;
@@ -255,4 +254,190 @@ form {
 
 #category .dropdown-content label:hover {
     background-color: var(--neutral-lightest);
+}
+
+
+/* Subtasks */
+
+#subtasks .input-container {
+    position: relative;
+    width: 100%;
+}
+
+#subtasks #buttonsContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+}
+
+#subtasks #subtasksInput:focus + #buttonsContainer {
+    opacity: 1;
+}
+
+#subtasks #buttonsContainer button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background-color: unset;
+    border: unset;
+    cursor: pointer;
+}
+
+#subtasks #buttonsContainer .vertical-line {
+    width: 1px;
+    height: 24px;
+    background-color: var(--neutral-light);
+}
+
+#subtasks #subtasksList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#subtasks #subtasksList li {
+    width: 100%;
+    padding: 0;
+}
+
+
+#subtasks #subtasksList li .subtask-input-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    background-color: var(--neutral-lightest);
+    border-radius: 8px;
+}
+
+#subtasks #subtasksList li .subtask-input-container::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    background-color: var(--primary);
+}
+
+#subtasks #subtasksList li .subtask-input-container input {
+    padding-left: 32px;
+}
+
+#subtasks #subtasksList li .subtask-input-container:focus-within::before {
+    display: none;
+}
+
+#subtasks #subtasksList li .subtask-input-container:focus-within input {
+    padding-left: 16px;
+}
+
+#subtasks #subtasksList li:hover .subtask-input-container {
+    background-color: var(--neutral-lighter);
+}
+
+#subtasks #subtasksList li .subtask-buttons-container {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+}
+
+#subtasks #subtasksList li:hover .subtask-buttons-container,
+#subtasks #subtasksList li:focus-within .subtask-buttons-container {
+    opacity: 1;
+}
+
+#subtasks #subtasksList li .subtask-buttons-container .vertical-line {
+    width: 1px;
+    height: 24px;
+    background-color: var(--neutral-light);
+}
+
+#subtasks #subtasksList li .subtask-buttons-container button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background-color: unset;
+    border: unset;
+    cursor: pointer;
+}
+
+#subtasks #subtasksList li .subtask-buttons-container button,
+#subtasks #subtasksList li .subtask-buttons-container span {
+    display: none;
+}
+
+#subtasks #subtasksList li:hover .subtask-buttons-container button.edit-button,
+#subtasks #subtasksList li:hover .subtask-buttons-container button.delete-button,
+#subtasks #subtasksList li:hover .subtask-buttons-container span:nth-child(2) {
+    display: block;
+}
+
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) button.edit-button, 
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) span:nth-child(2) {
+    display: none;
+}
+
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) button.delete-button,
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) button.check-button,
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) span:nth-child(4) {
+    display: block;
+}
+
+
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) input {
+    width: 100%;
+    background-color: white;
+    border-bottom: 1px solid var(--light-blue);
+    outline: none;
+}
+
+
+#subtasks #subtasksList li .subtask-buttons-container button img {
+    width: 100%;
+    height: 100%;
+}
+
+#subtasks #subtasksList li .subtask-list-input {
+    width: 100%;
+    padding: 8px 16px;
+    background-color: unset;
+    border: unset;
+    font: 400 16px/120% Inter;
+}
+
+/* requiered */
+
+.requiered {
+    color: var(--urgent);
+}
+
+
+/* Form footer */
+
+.form-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: span 2;
+}
+
+.form-footer .clear-and-create-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
 }

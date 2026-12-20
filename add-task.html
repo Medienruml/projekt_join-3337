@@ -10,9 +10,11 @@
     <link rel="stylesheet" href="./styles/fonts.css">
     <link rel="stylesheet" href="./styles/variables.css">
     <link rel="stylesheet" href="./styles/structure.css">
-    <link rel="stylesheet" href="./styles/tasks.css">
+    <link rel="stylesheet" href="./styles/add-task.css">
     <script src="script.js" defer></script>
-    <script src="scripts/add_task.js" defer></script>
+    <!-- <script src="scripts/add_task.js" defer></script> -->
+     <script src="./scripts/templates.js" defer></script>
+    <script src="./scripts/add-task.js" defer></script>
 </head>
 
 <body>
@@ -34,7 +36,7 @@
                     </a>
                 </li>
                 <li class="active">
-                    <a href="add_task.html">
+                    <a href="add-task.html">
                         <img class="nav-icon_normal" src="assets/icons/add-task.svg" alt="icon for add task">
                         <img class="nav-icon_white" src="assets/icons/add-task_white.svg" alt="icon for add task">Add
                         Task
@@ -66,22 +68,22 @@
         <div class="headline">
             <h2>Add Task</h2>
         </div>
-        <form name="add-task">
+        <form id="formAddTask" name="add-task">
             <div class="form-container">
                 <div>
-                    <label for="title-for-task">Title<span class="requiered">*</span></label>
-                    <input type="text" class="input" id="title-for-task" name="title" placeholder="Enter a Title"
+                    <label for="titleForTask">Title<span class="requiered">*</span></label>
+                    <input type="text" class="input" id="titleForTask" name="title" placeholder="Enter a Title"
                         required>
                     <p class="errorMessage">This field is required</p>
                 </div>
                 <div>
-                    <label for="description-for-task">Description</label>
-                    <textarea class="input" id="description-for-task" name="description"
-                        placeholder="Enter a description" rows="4"></textarea>
+                    <label for="descriptionForTask">Description</label>
+                    <textarea class="input" id="descriptionForTask" name="description" placeholder="Enter a description"
+                        rows="4"></textarea>
                 </div>
                 <div>
-                    <label for="due-date-for-task">Due Date<span class="requiered">*</span></label>
-                    <input class="input" type="date" id="due-date-for-task" name="due-date" placeholder="dd/mm/yyyy"
+                    <label for="dueDateForTask">Due Date<span class="requiered">*</span></label>
+                    <input class="input" type="date" id="dueDateForTask" name="due-date" placeholder="dd/mm/yyyy"
                         required>
                     <p class="errorMessage ">This field is required</p>
                 </div>
@@ -92,7 +94,8 @@
                     <p>Priority</p>
                     <div id="priorityButtons">
                         <label class="priority-button"><input type="radio" name="priority" value="urgent">Urgent</label>
-                        <label class="priority-button"><input type="radio" name="priority" value="medium" checked>Medium</label>
+                        <label class="priority-button"><input type="radio" name="priority" value="medium"
+                                checked>Medium</label>
                         <label class="priority-button"><input type="radio" name="priority" value="low">Low</label>
                     </div>
                 </div>
@@ -101,69 +104,19 @@
                     <label for="dropdownAssignedTo">Assigned To</label>
 
                     <div class="custom-dropdown">
-                        <input onclick="toggleDropdownAssignedTo()" class="input dropdown-toggle" type="text" name=""
-                            id="dropdownAssignedTo" value="Select contacts to assign">
+                        <input onclick="toggleDropdownAssignedTo()" class="input dropdown-toggle" type="text"
+                            id="dropdownInputAssignedTo" value="Select contacts to assign">
                         <img src="./assets/icons/arrow_dropdown.svg" alt="Dropdown arrow">
 
-                        <div class="dropdown-content">
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">SM</span>
-                                    <span class="name">Sofia Müller (You)</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user1">
-                            </label>
-
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">AM</span>
-                                    <span class="name">Anton Mayer</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user2">
-                            </label>
-
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">AS</span>
-                                    <span class="name">Anja Schulz</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user3">
-                            </label>
-
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">BZ</span>
-                                    <span class="name">Benedikt Ziegler</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user4">
-                            </label>
-
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">DE</span>
-                                    <span class="name">David Eisenberg</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user3">
-                            </label>
-
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">SM</span>
-                                    <span class="name">Sofia Müller (You)</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user1">
-                            </label>
-
-                            <label class="contact-option">
-                                <div>
-                                    <span class="initials">AM</span>
-                                    <span class="name">Anton Mayer</span>
-                                </div>
-                                <input type="checkbox" name="contacts" value="user2">
-                            </label>
-
+                        <div class="dropdown-content" id="dropdownContentAssignedTo">
+                    
                         </div>
                     </div>
+                    <ul id="assignedToList">
+                        <li class="initials">JZ</li>
+                        <li class="initials">MR</li>
+                        <li class="initials">RH</li>
+                    </ul>
                 </div>
 
                 <div id="category">
@@ -188,10 +141,53 @@
                     </div>
                 </div>
 
-                <div>
-                    <label for="subtasks">Subtasks</label>
-                    <input class="input" type="text" id="subtasks" placeholder="Add new subtask">
+                <div id="subtasks">
+                    <label for="subtasksInput">Subtasks</label>
+                    <div class="input-container">
+                        <input class="input" type="text" id="subtasksInput" placeholder="Add new subtask">
+                        <div class="buttons-container" id="buttonsContainer">
+                            <button onclick="clearSubtaskInput()" type="button"><img src="./assets/icons/cancel.svg"
+                                    alt="cross to clear subtask"></button>
+                            <span class="vertical-line"></span>
+                            <button onclick="createSubtask()" type="button"><img src="./assets/icons/check.svg"
+                                    alt="check to create subtask"></button>
+                        </div>
+                    </div>
+
+                    <ul id="subtasksList">
+                        <li>
+                            <div class="subtask-input-container">
+                                <input class="subtask-list-input" id="subtask_01" type="text" value="subtask">
+                                <div class="subtask-buttons-container">
+                                    <button class="edit-button" type="button"><img src="./assets/icons/edit.svg"
+                                            alt="cross to edit subtask"></button>
+                                    <span class="vertical-line"></span>
+                                    <button class="delete-button" type="button"><img src="./assets/icons/delete.svg"
+                                            alt="cross to delete subtask"></button>
+                                    <span class="vertical-line"></span>
+                                    <button class="check-button" type="button"><img src="./assets/icons/check.svg"
+                                            alt="check to check subtask"></button>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="subtask-input-container">
+                                <input class="subtask-list-input" id="subtask_02" type="text" value="subtask">
+                                <div class="subtask-buttons-container">
+                                    <button class="edit-button" type="button"><img src="./assets/icons/edit.svg"
+                                            alt="cross to edit subtask"></button>
+                                    <span class="vertical-line"></span>
+                                    <button class="delete-button" type="button"><img src="./assets/icons/delete.svg"
+                                            alt="cross to delete subtask"></button>
+                                    <span class="vertical-line"></span>
+                                    <button class="check-button" type="button"><img src="./assets/icons/check.svg"
+                                            alt="check to check subtask"></button>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
+
             </div>
             <div class="form-footer">
                 <p><span class="requiered">*</span>This field is requiered</p>
@@ -207,7 +203,6 @@
 
     </main>
 
-    <script src="./scripts/add-task.js"></script>
 
 </body>
 
