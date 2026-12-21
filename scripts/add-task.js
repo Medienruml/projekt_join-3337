@@ -1,48 +1,46 @@
 let selectedContacts = [];
 let subtasks = [];
 
-
-
 const contacts = [
     {
+        id: 1,
         name: "Sofia Müller",
-        email: "sofia.mueller@example.com",
-        assignedTo: false
+        email: "sofia.mueller@example.com"
     },
     {
+        id: 2,
         name: "Maximilian Schmidt",
-        email: "max.schmidt@example.com",
-        assignedTo: false
+        email: "max.schmidt@example.com"
     },
     {
+        id: 3,
         name: "Emma Schneider",
-        email: "emma.schneider@example.com",
-        assignedTo: false
+        email: "emma.schneider@example.com"
     },
     {
+        id: 4,
         name: "Lukas Fischer",
-        email: "lukas.fischer@example.com",
-        assignedTo: false
+        email: "lukas.fischer@example.com"
     },
     {
+        id: 5,
         name: "Hannah Weber",
-        email: "hannah.weber@example.com",
-        assignedTo: false
+        email: "hannah.weber@example.com"
     },
     {
+        id: 6,
         name: "Felix Wagner",
-        email: "felix.wagner@example.com",
-        assignedTo: false
+        email: "felix.wagner@example.com"
     },
     {
+        id: 7,
         name: "Lena Hoffmann",
-        email: "lena.hoffmann@example.com",
-        assignedTo: false
+        email: "lena.hoffmann@example.com"
     },
     {
+        id: 8,
         name: "Jonas Becker",
-        email: "jonas.becker@example.com",
-        assignedTo: false
+        email: "jonas.becker@example.com"
     }
 ];
 
@@ -63,6 +61,8 @@ const colors = [
     "rgba(255, 70, 70, 1)",
     "rgba(255, 187, 43, 1)"
 ];
+
+initAddTask();
 
 function initAddTask() {
     renderContacts();
@@ -103,17 +103,18 @@ document.addEventListener("click", function (event) {
 
 });
 
+
 function renderContacts() {
     const dropdownContent = document.getElementById("dropdownContentAssignedTo");
     let html = "";
     dropdownContent.innerHTML = "";
     
     contacts.forEach((contact, index) => {
+        contact.color = colors[index];
         html += getAssignedToDropdownContentTemplate(contact, index);
     });
     dropdownContent.innerHTML = html;
 }
-
 
 
 function toggleDropdownCategory() {
@@ -136,6 +137,7 @@ function clearSubtaskInput() {
     subtaskInput.focus();
 }
 
+
 function createSubtask() {
     const subtaskInput = document.getElementById("subtasksInput");
     const subtaskText = subtaskInput.value.trim();
@@ -147,14 +149,43 @@ function createSubtask() {
     }
 
     renderSubtasks();
-
-    console.log("Subtasks:", subtasks);
 }
+
 
 function renderSubtasks() {
     const subtaskList = document.getElementById("subtasksList");
 
-    
+    subtaskList.innerHTML = "";
+
+    subtasks.forEach((subtask, index) => {
+        subtaskList.innerHTML += getSubtaskTemplate(subtask, index);
+
+    });
 }
 
-initAddTask();
+
+function toggleContactSelection(event) {
+    const contactID = Number(event.currentTarget.dataset.id);
+    const contact = contacts.find(contact => contact.id === contactID);
+
+    if (event.target.checked) {
+        selectedContacts.push(contact);
+    } else {
+        selectedContacts = selectedContacts.filter(assignedContact => assignedContact.id !== contactID);
+    }
+
+    renderAssignedContacts();
+}
+
+
+function renderAssignedContacts() {
+    const assignedToList = document.getElementById("assignedToList");
+    assignedToList.innerHTML = "";
+
+    let html = "";
+    selectedContacts.forEach((contact, index) => {
+        html += getInitialsTempalte(contact);
+    });
+
+    assignedToList.innerHTML = html;
+}
