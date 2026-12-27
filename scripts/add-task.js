@@ -1,72 +1,122 @@
+let priority = "medium";
 let selectedContacts = [];
-let subtasks = [];
+let subtasks = ["CSS schreiben", "Javascript schreiben", "HTML schreiben"];
+
+let task = {
+    title: "",
+    description: "",
+    dueDate: "",
+    priority: "",
+    assignedTo: [],
+    category: "",
+    subtasks: []
+}
 
 const contacts = [
     {
         id: 1,
         name: "Sofia Müller",
-        email: "sofia.mueller@example.com"
+        email: "sofia.mueller@example.com",
+        color: "rgba(255, 122, 0, 1)"
     },
     {
         id: 2,
         name: "Maximilian Schmidt",
-        email: "max.schmidt@example.com"
+        email: "max.schmidt@example.com",
+        color: "rgba(255, 94, 179, 1)"
     },
     {
         id: 3,
         name: "Emma Schneider",
-        email: "emma.schneider@example.com"
+        email: "emma.schneider@example.com",
+        color: "rgba(110, 82, 255, 1)"
     },
     {
         id: 4,
         name: "Lukas Fischer",
-        email: "lukas.fischer@example.com"
+        email: "lukas.fischer@example.com",
+        color: "rgba(147, 39, 255, 1)"
     },
     {
         id: 5,
         name: "Hannah Weber",
-        email: "hannah.weber@example.com"
+        email: "hannah.weber@example.com",
+        color: "rgba(0, 190, 232, 1)"
     },
     {
         id: 6,
         name: "Felix Wagner",
-        email: "felix.wagner@example.com"
+        email: "felix.wagner@example.com",
+        color: "rgba(31, 215, 193, 1)"
     },
     {
         id: 7,
         name: "Lena Hoffmann",
-        email: "lena.hoffmann@example.com"
+        email: "lena.hoffmann@example.com",
+        color: "rgba(255, 116, 94, 1)"
     },
     {
         id: 8,
         name: "Jonas Becker",
-        email: "jonas.becker@example.com"
+        email: "jonas.becker@example.com",
+        color: "rgba(255, 163, 94, 1)"
+    },
+    {
+        id: 9,
+        name: "Mia Schäfer",
+        email: "mia.schaefer@example.com",
+        color: "rgba(252, 113, 255, 1)"
+    },
+    {
+        id: 10,
+        name: "Leon Hoffmann",
+        email: "leon.hoffmann@example.com",
+        color: "rgba(255, 199, 1, 1)"
+    },
+    {
+        id: 11,
+        name: "Laura Koch",
+        email: "laura.koch@example.com",
+        color: "rgba(0, 56, 255, 1)"
+    },
+    {
+        id: 12,
+        name: "Tim Neumann",
+        email: "tim.neumann@example.com",
+        color: "rgba(195, 255, 43, 1)"
+    },
+    {
+        id: 13,
+        name: "Marie Braun",
+        email: "marie.braun@example.com",
+        color: "rgba(255, 230, 43, 1)"
+    },
+    {
+        id: 14,
+        name: "David Krüger",
+        email: "david.krueger@example.com",
+        color: "rgba(255, 70, 70, 1)"
+    },
+    {
+        id: 15,
+        name: "Clara Lehmann",
+        email: "clara.lehmann@example.com",
+        color: "rgba(255, 187, 43, 1)"
     }
 ];
 
-const colors = [
-    "rgba(255, 122, 0, 1)",
-    "rgba(255, 94, 179, 1)",
-    "rgba(110, 82, 255, 1)",
-    "rgba(147, 39, 255, 1)",
-    "rgba(0, 190, 232, 1)",
-    "rgba(31, 215, 193, 1)",
-    "rgba(255, 116, 94, 1)",
-    "rgba(255, 163, 94, 1)",
-    "rgba(252, 113, 255, 1)",
-    "rgba(255, 199, 1, 1)",
-    "rgba(0, 56, 255, 1)",
-    "rgba(195, 255, 43, 1)",
-    "rgba(255, 230, 43, 1)",
-    "rgba(255, 70, 70, 1)",
-    "rgba(255, 187, 43, 1)"
-];
 
 initAddTask();
 
 function initAddTask() {
     renderContacts();
     renderSubtasks();
+}
+
+
+function getPriorityFromButton(event) {
+    priority = event.target.value;
+    console.log("Priority selected:", priority);
 }
 
 
@@ -83,6 +133,42 @@ function toggleDropdownAssignedTo() {
 }
 
 
+function toggleContactSelection(event) {
+    const contactID = Number(event.target.value);
+    const contact = contacts.find(contact => contact.id === contactID);
+
+    if (event.target.checked) {
+        selectedContacts.push(contact);
+    } else {
+        selectedContacts = selectedContacts.filter(assignedContact => assignedContact.id !== contactID);
+    }
+
+    renderAssignedContacts();
+
+    document.getElementById("dropdownInputAssignedTo").focus();
+}
+
+
+function isContactSelected(contact) {
+    return selectedContacts.some(
+        selectedContact => selectedContact.id === contact.id
+    );
+}
+
+
+function renderAssignedContacts() {
+    const assignedToList = document.getElementById("assignedToList");
+    assignedToList.innerHTML = "";
+
+    let html = "";
+    selectedContacts.forEach((contact, index) => {
+        html += getInitialsTemplate(contact);
+    });
+
+    assignedToList.innerHTML = html;
+}
+
+
 document.addEventListener("click", function (event) {
     const dropdowns = document.querySelectorAll(".custom-dropdown");
 
@@ -96,6 +182,7 @@ document.addEventListener("click", function (event) {
                 if (input.id === "dropdownInputAssignedTo") {
                     input.value = "Select contacts to assign";
                     input.readOnly = true;
+                    renderContacts();
                 }
             }
         }
@@ -104,14 +191,29 @@ document.addEventListener("click", function (event) {
 });
 
 
-function renderContacts() {
+function filterContacts() {
+    const input = document.getElementById("dropdownInputAssignedTo");
+    const inputValue = input.value.toLowerCase();
+
+    console.log("Filter:", input.value);
+    let filteredContacts = contacts.filter(contact => contact.name.toLowerCase().includes(inputValue));
+
+    renderContacts(filteredContacts);
+}
+
+
+function renderContacts(contactsToRender = contacts) {
     const dropdownContent = document.getElementById("dropdownContentAssignedTo");
     let html = "";
+
+    if (contactsToRender.length === 0) {
+        dropdownContent.innerHTML = getErrorMessageTemplate("No contacts found.");
+        return;
+    }
     dropdownContent.innerHTML = "";
     
-    contacts.forEach((contact, index) => {
-        contact.color = colors[index];
-        html += getAssignedToDropdownContentTemplate(contact, index);
+    contactsToRender.forEach(contact => {
+        html += getAssignedToDropdownContentTemplate(contact, isContactSelected(contact));
     });
     dropdownContent.innerHTML = html;
 }
@@ -164,28 +266,29 @@ function renderSubtasks() {
 }
 
 
-function toggleContactSelection(event) {
-    const contactID = Number(event.currentTarget.dataset.id);
-    const contact = contacts.find(contact => contact.id === contactID);
+function editSubtask(index) {
 
-    if (event.target.checked) {
-        selectedContacts.push(contact);
-    } else {
-        selectedContacts = selectedContacts.filter(assignedContact => assignedContact.id !== contactID);
-    }
-
-    renderAssignedContacts();
 }
 
 
-function renderAssignedContacts() {
-    const assignedToList = document.getElementById("assignedToList");
-    assignedToList.innerHTML = "";
+function deleteSubtask(index) {
+    console.log("Deleting subtask at index:", index);
+    subtasks.splice(index, 1);
+    renderSubtasks();
+}
 
-    let html = "";
-    selectedContacts.forEach((contact, index) => {
-        html += getInitialsTempalte(contact);
-    });
 
-    assignedToList.innerHTML = html;
+function checkSubtask(index) {}
+
+
+function createTask() {
+    task.title = document.getElementById("titleForTask").value.trim();
+    task.description = document.getElementById("descriptionForTask").value.trim();
+    task.dueDate = document.getElementById("dueDateForTask").value.trim();
+    task.priority = priority;
+    task.assignedTo = selectedContacts.map(contact => contact.name);
+    task.category = document.getElementById("dropdownCategory").value.trim();
+    task.subtasks = subtasks.map(subtask => subtask.trim());
+
+    console.log("Task created:", task);
 }

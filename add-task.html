@@ -93,8 +93,8 @@
                 <div>
                     <p>Priority</p>
                     <div id="priorityButtons">
-                        <label class="priority-button"><input type="radio" name="priority" value="urgent">Urgent</label>
-                        <label class="priority-button"><input type="radio" name="priority" value="medium"
+                        <label class="priority-button"><input onchange="getPriorityFromButton(event)" type="radio" name="priority" value="urgent">Urgent</label>
+                        <label class="priority-button"><input onchange="getPriorityFromButton(event)" type="radio" name="priority" value="medium"
                                 checked>Medium</label>
                         <label class="priority-button"><input type="radio" name="priority" value="low">Low</label>
                     </div>
@@ -103,8 +103,8 @@
                 <div id="assignedTo">
                     <label for="dropdownAssignedTo">Assigned To</label>
 
-                    <div class="custom-dropdown">
-                        <input onclick="toggleDropdownAssignedTo()" class="input dropdown-toggle" type="text"
+                    <div onclick="if(!event.target.closest('.contact-option')) toggleDropdownAssignedTo()"  class="custom-dropdown">
+                        <input oninput="filterContacts()" class="input dropdown-toggle" type="text"
                             id="dropdownInputAssignedTo" value="Select contacts to assign">
                         <img src="./assets/icons/arrow_dropdown.svg" alt="Dropdown arrow">
 
@@ -163,7 +163,7 @@
                 <div class="clear-and-create-buttons">
                     <button class="button-secondary" type="reset" id="clearTaskButton">Clear <img
                             src="assets/icons/cancel.svg" alt="a cross"></button>
-                    <button class="button-primary" type="submit" id="createTaskButton">Create Task <img
+                    <button onclick="createTask()" class="button-primary" type="button" id="createTaskButton">Create Task <img
                             src="assets/icons/check_white.svg" alt="a check"></button>
                 </div>
             </div>
