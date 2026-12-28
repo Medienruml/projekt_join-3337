@@ -44,3 +44,20 @@ function getErrorMessageTemplate(message) {
         <p class="errorMessage error">${message}</p>
     `;
 }
+
+function getContactListTemplate(contact){
+    return`
+        <li class="user-info">
+            <div class="initials" style="background-color: ${contact.color};">${getInitials(contact.name)}</div>
+            <div class="name-and-email">
+                <h4>${contact.name}</h4>
+                <a href="mailto:${contact.email}">${contact.email}</a>
+            </div>
+        </li>`;
+}
+
+function getLetterBoxTemplate(letter){
+    return`
+         <div class="letter-div">${letter}</div>
+    `;
+}

@@ -12,6 +12,10 @@
     <link rel="stylesheet" href="./styles/structure.css">
     <link rel="stylesheet" href="./styles/contacts.css">
     <link rel="stylesheet" href="./styles/summary.css">
+    <script src="scripts/templates.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="scripts/contacts.js" defer></script>
+    
 </head>
 
 <body>
@@ -63,56 +67,8 @@
         <div class="contacts-sidebar">
                 <button id="addContactButton" class="button-primary">Add new contact <img src="./assets/icons/person_add.svg"></button>
 
-             <div class="list-container">
-                <div class="letter-div">A</div>
-                <li class="user-info">
-                    <div class="initials">AM</div>
-                    <div class="name-and-email">
-                        <h4>Anton Mayer</h4>
-                        <a href="mailto:info@beispiel.de">antonm@gmail.com</a>
-                    </div>
-                </li>
-        
-                <li class="user-info">
-                    <div class="initials">AS</div>
-                    <div class="name-and-email">
-                        <h4>Anja Schulz</h4>
-                        <a href="mailto:info@beispiel.de">schulz@hotmail.com</a>
-                    </div>
-                </li>
-                <div class="letter-div">B</div>
-                <li class="user-info">
-                    <div class="initials">BZ</div>
-                    <div class="name-and-email">
-                        <h4>Benedikt Ziegler</h4>
-                        <a href="mailto:info@beispiel.de">benedikt@gmail.com</a>
-                    </div>
-                </li>
-                <div class="letter-div">D</div>
-                <li class="user-info">
-                    <div class="initials">DE</div>
-                    <div class="name-and-email">
-                        <h4>David Eisenberg</h4>
-                        <a href="mailto:info@beispiel.de">davidberg@mail.com</a>
-                    </div>
-                </li>
-                <div class="letter-div">E</div>
-                <li class="user-info">
-                    <div class="initials">EF</div>
-                    <div class="name-and-email">
-                        <h4>Eva Fischer</h4>
-                        <a href="mailto:info@beispiel.de">eva@mail.com</a>
-                    </div>
-                </li>
-
-                <li class="user-info">
-                    <div class="initials">EM</div>
-                    <div class="name-and-email">
-                        <h4>Emmanuel Mauer</h4>
-                        <a href="mailto:info@beispiel.de">emmanuelma@mail.com</a>
-                    </div>
-                </li>
-
+             <div class="list-container" id="listContainer">
+               
             </div>
         </div>
         
