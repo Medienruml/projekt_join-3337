@@ -1,16 +1,27 @@
+main{
+    display: flex;
+    padding: 0;
+    gap: 56px;
+}
+
 .contacts-sidebar{
     display:flex;
     flex-direction: column;
-    width: 320px;
-    border: 1px solid black;
-}
-.contacts-sidebar li {
-    height: 80px;
+    width: 400px;
+    max-height: 100vh;
+    position: relative;
+    padding: 21px 21px 0px 21px;
+    background-color: white;
+    border-top: 1px solid var(--neutral-lighter);
+    overflow: auto;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
 }
 
-li{
+.user-info{
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid var(--neutral-lighter);
+    height: 100px;
 }
 
 li .initials{
@@ -22,5 +33,16 @@ li .initials{
     background-color: var(--contact-1) ;
     border-radius: 999px;
     font: 200 16px / 120% Inter;
-    color: white;
+    color: white;   
+    margin-right: 24px;
+}
+
+.letter-div {
+    padding: 16px;
+}
+
+.headline{
+    align-items: center;
+    margin-top: 56px;
+    height: 56px;
 }
