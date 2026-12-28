@@ -1,6 +1,15 @@
 let priority = "medium";
 let selectedContacts = [];
-let subtasks = ["CSS schreiben", "Javascript schreiben", "HTML schreiben"];
+let subtasks = [{
+    "id": 11,
+    "title": "Create contact form",
+    "completed": false
+},
+{
+    "id": 22,
+    "title": "Create imprint page",
+    "completed": false
+}];
 
 let task = {
     title: "",
@@ -211,7 +220,7 @@ function renderContacts(contactsToRender = contacts) {
         return;
     }
     dropdownContent.innerHTML = "";
-    
+
     contactsToRender.forEach(contact => {
         html += getAssignedToDropdownContentTemplate(contact, isContactSelected(contact));
     });
@@ -242,14 +251,20 @@ function clearSubtaskInput() {
 
 function createSubtask() {
     const subtaskInput = document.getElementById("subtasksInput");
-    const subtaskText = subtaskInput.value.trim();
+    const subtaskTitle = subtaskInput.value.trim();
 
-    if (subtaskText) {
-        subtasks.push(subtaskText);
+    if (subtaskTitle) {
+        const newSubtask = {
+            id: Date.now(),
+            title: subtaskTitle,
+            completed: false
+        };
+        subtasks.push(newSubtask);
         subtaskInput.value = "";
         subtaskInput.focus();
     }
 
+    console.log("Subtask added:", subtasks);
     renderSubtasks();
 }
 
@@ -259,26 +274,30 @@ function renderSubtasks() {
 
     subtaskList.innerHTML = "";
 
-    subtasks.forEach((subtask, index) => {
-        subtaskList.innerHTML += getSubtaskTemplate(subtask, index);
+    subtasks.forEach(subtask => {
+        subtaskList.innerHTML += getSubtaskTemplate(subtask);
 
     });
 }
 
 
-function editSubtask(index) {
-
+function editSubtask(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    const subtaskInput = document.getElementById(`subtask_${index}`);
+    subtaskInput.removeAttribute("readonly");
+    subtaskInput.focus();
 }
 
 
 function deleteSubtask(index) {
-    console.log("Deleting subtask at index:", index);
     subtasks.splice(index, 1);
     renderSubtasks();
+
+    console.log("Subtask deleted. Remaining subtasks:", subtasks);
 }
 
 
-function checkSubtask(index) {}
+function checkSubtask(index) { }
 
 
 function createTask() {
@@ -288,7 +307,7 @@ function createTask() {
     task.priority = priority;
     task.assignedTo = selectedContacts.map(contact => contact.name);
     task.category = document.getElementById("dropdownCategory").value.trim();
-    task.subtasks = subtasks.map(subtask => subtask.trim());
+    task.subtasks = subtasks;
 
     console.log("Task created:", task);
 }

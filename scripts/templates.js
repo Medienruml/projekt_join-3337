@@ -18,19 +18,19 @@ function getInitialsTemplate(contact) {
 }
 
 
-function getSubtaskTemplate(subtask, index) {
+function getSubtaskTemplate(subtask) {
     return `
         <li>
             <div class="subtask-input-container">
-                <input class="subtask-list-input" id="${"subtask_" + (index)}" type="text" value="${subtask}">
+                <input class="subtask-list-input" id="${"subtask_" + (subtask.id)}" type="text" value="${subtask.title}" readonly>
                 <div class="subtask-buttons-container">
-                    <button onclick="editSubtask(${index})" class="edit-button" type="button" data-index="${index}"><img src="./assets/icons/edit.svg"
+                    <button onclick="editSubtask(event)" class="edit-button" type="button" data-index="${subtask.id}"><img src="./assets/icons/edit.svg"
                             alt="cross to edit subtask"></button>
                     <span class="vertical-line"></span>
-                    <button onclick="deleteSubtask(${index})" class="delete-button" type="button" data-index="${index}"><img src="./assets/icons/delete.svg"
+                    <button onclick="deleteSubtask(${subtask.id})" class="delete-button" type="button" data-index="${subtask.id}"><img src="./assets/icons/delete.svg"
                             alt="cross to delete subtask"></button>
                     <span class="vertical-line"></span>
-                    <button onclick="checkSubtask(${index})" class="check-button" type="button" data-index="${index}"><img src="./assets/icons/check.svg"
+                    <button onclick="checkSubtask(${subtask.id})" class="check-button" type="button" data-index="${subtask.id}"><img src="./assets/icons/check.svg"
                             alt="check to check subtask"></button>
                 </div>
             </div>

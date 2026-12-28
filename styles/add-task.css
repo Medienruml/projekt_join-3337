@@ -331,11 +331,11 @@ form {
     padding-left: 32px;
 }
 
-#subtasks #subtasksList li .subtask-input-container:focus-within::before {
+#subtasks #subtasksList li .subtask-input-container:has(input:focus)::before {
     display: none;
 }
 
-#subtasks #subtasksList li .subtask-input-container:focus-within input {
+#subtasks #subtasksList li .subtask-input-container:has(input:focus) input {
     padding-left: 16px;
 }
 
