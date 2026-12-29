@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./styles/variables.css">
     <link rel="stylesheet" href="./styles/structure.css">
     <link rel="stylesheet" href="./styles/info.css">
+    <script src="./script.js" defer></script>
 </head>
 
 <body>
@@ -18,7 +19,12 @@
         <h1>Kanban Project Management Tool</h1>
         <div>
             <a href="help.html"><img src="assets/icons/help.svg" alt="circle with question mark"></a>
-            <div class="initials">SM</div>
+            <div onclick="toggleSubmenu()" class="initials" id="profileButton">G</div>
+            <ul id="submenu">
+                <li><a href="./legal-notice.html">Legal Notice</a></li>
+                <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="index.html">Log out</a></li>
+            </ul>
         </div>
     </header>
     <aside>

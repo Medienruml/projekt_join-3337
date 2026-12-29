@@ -16,16 +16,19 @@ header {
 
     background-color: white;
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
+    z-index: 50;
 }
 
-header div {
+
+
+header > div {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 8px;
 }
 
-header div img {
+header > div img {
     width: 32px;
     height: 32px;
 }
@@ -43,6 +46,41 @@ header .initials {
     color: var(--primary);
 }
 
+header .initials:hover {
+    cursor: pointer;
+    background-color: var(--neutral-lighter);
+}
+
+header .initials.open {
+    background-color: var(--neutral-lighter);
+}
+
+header #submenu {
+    position: absolute;
+    top: 90px;
+    right: 24px;
+    background-color: var(--primary);
+    border-radius: 16px 0 16px 16px;
+    padding: 8px;
+    display: none;
+}
+
+header .initials.open + #submenu {
+    display: block;
+}
+
+header #submenu a {
+    display: block;
+    color: var(--neutral-lightest);
+    font: 400 16px/120% Inter;
+    padding: 16px;
+}
+
+header #submenu a:hover {
+    background-color: var(--light-blue);
+    cursor: pointer;
+}
+
 aside {
     padding: 64px 0;
     display: flex;
@@ -54,6 +92,7 @@ aside {
     width: var(--aside-width);
     height: 100vh;
     background-color: var(--primary);
+    z-index: 100;
 }
 
 aside div {
@@ -140,6 +179,6 @@ main {
     padding:  116px calc(100% - var(--aside-width) - 96px - var(--max-content-width)) 116px 96px;
     color: black;
     overflow-y: auto;
-
+    z-index: 1;
 }
 

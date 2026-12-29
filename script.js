@@ -137,3 +137,21 @@ function getInitials(name) {
     const initials = nameParts.map(part => part.charAt(0).toUpperCase()).join("");
     return initials;
 }
+
+
+function toggleSubmenu() {
+  const profileButton = document.getElementById("profileButton");
+  const submenu = document.getElementById("submenu");
+
+  profileButton.classList.toggle("open");
+}
+
+
+document.addEventListener("click", (event) => {
+  const profileButton = document.getElementById("profileButton");
+  const submenu = document.getElementById("submenu");
+
+  if (!profileButton.contains(event.target) && !submenu.contains(event.target)) {
+    profileButton.classList.remove("open");
+  }
+})
