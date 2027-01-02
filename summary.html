@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./styles/variables.css">
     <link rel="stylesheet" href="./styles/structure.css">
     <link rel="stylesheet" href="./styles/summary.css">
+    <script src="./scripts/summary.js" defer></script>
     <script src="./script.js" defer></script>
 </head>
 
@@ -78,7 +79,7 @@
                 <a href="board.html" class="summary-tile" id="toDo">
                     <div class="icon"></div>
                     <div class="counter-content">
-                        <p class="counter" id="toDoCounter">1</p>
+                        <p class="counter" id="toDoCounter">0</p>
                         <p>To-do</p>
                     </div>
                 </a>
@@ -86,7 +87,7 @@
                 <a href="board.html" class="summary-tile" id="done">
                     <div class="icon"></div>
                     <div class="counter-content">
-                        <p class="counter" id="doneCounter">1</p>
+                        <p class="counter" id="doneCounter">0</p>
                         <p>Done</p>
                     </div>
                 </a>
@@ -94,38 +95,38 @@
                     <div>
                         <div class="icon"></div>
                         <div class="counter-content">
-                            <p class="counter" id="urgentCounter">1</p>
+                            <p class="counter" id="urgentCounter">0</p>
                             <p>Urgent</p>
                         </div>
                     </div>
                     <div class="vertical-line-tile"></div>
                     <div class="deadline">
-                        <p class="date" id="deadlineDate">October 16, 2022</p>
+                        <p class="date" id="deadlineDate"></p>
                         <p>Upcoming Deadline</p>
                     </div>
                 </a>
                 <a href="board.html" class="summary-tile" id="tasksInBoard">
                     <div class="counter-content">
-                        <p class="counter" id="tasksInBoardCounter">5</p>
+                        <p class="counter" id="tasksInBoardCounter">0</p>
                         <p>Tasks in <br /> Board</p>
                     </div>
                 </a>
                 <a href="board.html" class="summary-tile" id="tasksInProgress">
                     <div class="counter-content">
-                        <p class="counter" id="tasksInProgressCounter">2</p>
+                        <p class="counter" id="inProgressCounter">0</p>
                         <p>Tasks in<br />Progress</p>
                     </div>
                 </a>
                 <a href="board.html" class="summary-tile" id="feedback">
                     <div class="counter-content">
-                        <p class="counter" id="awaitingFeedbackCounter">5</p>
+                        <p class="counter" id="awaitFeedbackCounter">0</p>
                         <p>Awaiting Feedback</p>
                     </div>
                 </a>
             </div>
             <div class="summary-greeting">
                 <p id="greeting">Good morning,</p>
-                <p id="user-name">Sofia Müller</p>
+                <p id="userName">Sofia Müller</p>
             </div>
         </div>
     </main>

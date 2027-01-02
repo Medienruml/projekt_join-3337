@@ -149,7 +149,7 @@
     font:500 48px/120% "Inter", sans-serif;
 }
 
-#user-name{
+#userName{
     color: var(--light-blue);
     font:700 64px/120% "Inter", sans-serif;
 }
