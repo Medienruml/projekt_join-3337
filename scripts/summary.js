@@ -122,9 +122,10 @@ function init() {
         showTaskCounter("status", statusValue);
     });
     showTaskCounter("priority", "urgent");
-    getNextUrgentTaskDate();
-
+    
     showNextUrgentTaskDate();
+
+    showTasksLength();
 }
 
 
@@ -152,16 +153,16 @@ function showGreeting(name) {
 }
 
 
-function getTaskCount(categoryName, categoryValue) {
+function getTaskCount(categoryKey, categoryValue) {
      return tasks.filter(task => {
-        return task[categoryName] === categoryValue
+        return task[categoryKey] === categoryValue
     }).length;
 }
 
 
-function showTaskCounter(categoryName, categoryValue) {
+function showTaskCounter(categoryKey, categoryValue) {
     const counterElement = document.getElementById(categoryValue + "Counter");
-    const taskCount = getTaskCount(categoryName, categoryValue);
+    const taskCount = getTaskCount(categoryKey, categoryValue);
 
     counterElement.innerText = taskCount;
 }
@@ -195,4 +196,11 @@ function formatDate(date) {
         month: "long",
         day: "numeric"
     });
+}
+
+
+function showTasksLength() {
+    const taskCountElement = document.getElementById("tasksInBoardCounter");
+
+    taskCountElement.innerText = tasks.length;
 }
