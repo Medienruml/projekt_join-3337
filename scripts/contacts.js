@@ -93,16 +93,32 @@ const contacts = [
 
 
 function init(){
-renderContactList(contacts);
+    renderContactList(contacts);
 }
+
+init();
 
 function renderContactList(contacts){
     const contactListContainer = document.getElementById('listContainer');
     contactListContainer.innerHTML = "";
     let html = "";
-    contacts.forEach(contact => {
-    html += getContactListTemplate(contact);
-    });
+    let letter = "";
+    contacts
+        .sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()))
+        .forEach(contact => {
+            if (contact.name[0] !== letter) {
+                letter = contact.name[0];
+                html += getLetterBoxTemplate(letter);
+            }
+            html += getContactListTemplate(contact);
+        });
     contactListContainer.innerHTML = html;
 }
-init();
+
+
+function openContactDetails(event){
+    const contactId = event.target.closest('.user-info').dataset.id;
+    const contactDetailsContainer = document.getElementById('contactDetailsContainer');
+    const contact = contacts.find(c => c.id == contactId);
+    contactDetailsContainer.innerHTML = getContactDetailsTemplate(contact);
+}

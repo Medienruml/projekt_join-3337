@@ -7,12 +7,11 @@ main{
 .contacts-sidebar{
     display:flex;
     flex-direction: column;
-    width: 400px;
+    min-width: 400px;
     max-height: 100vh;
     position: relative;
     padding: 21px 21px 0px 21px;
     background-color: white;
-    border-top: 1px solid var(--neutral-lighter);
     overflow: auto;
     box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.1);
 }
@@ -20,11 +19,18 @@ main{
 .user-info{
     display: flex;
     align-items: center;
-    border-top: 1px solid var(--neutral-lighter);
     height: 100px;
+    padding: 16px 24px;
+    border-radius: 8px;
+    background-color: white;
 }
 
-li .initials{
+.user-info:hover{
+    background-color: var(--neutral-lightest);
+    cursor: pointer;
+}
+
+div .initials{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -38,11 +44,21 @@ li .initials{
 }
 
 .letter-div {
+    border-bottom: 1px solid var(--neutral-lighter);
     padding: 16px;
+    margin-bottom: 8px;
 }
 
 .headline{
     align-items: center;
     margin-top: 56px;
     height: 56px;
+}
+
+.email-link{
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+#contactDetailsContainer{
 }
